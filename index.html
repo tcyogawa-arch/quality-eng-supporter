@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>品質工学 論文／文献読み込み・要約サポーター</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-container">
+            <h1>品質工学 論文／文献読み込み・要約サポーター</h1>
+            <p>設計・生産技術者向け文献翻訳・要約ツール</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- 入力フォームセクション -->
+        <section id="input-section" class="card">
+            <h2>分析条件の入力</h2>
+            <div class="form-group">
+                <label for="theme">技術テーマ</label>
+                <input type="text" id="theme" placeholder="例：接着工程における接着強度ばらつきの低減">
+            </div>
+            <div class="form-group">
+                <label for="keywords">キーワード</label>
+                <input type="text" id="keywords" placeholder="例：品質工学、接着、強度、ばらつき">
+            </div>
+            <div class="form-group">
+                <label for="pdf-folder">PDFフォルダ名</label>
+                <input type="text" id="pdf-folder" placeholder="例：/docs/adhesion_papers">
+            </div>
+            <button id="submit-btn" class="primary-btn">
+                <span class="btn-text">要約レポートを作成する</span>
+            </button>
+        </section>
+
+        <!-- 処理ステップセクション（初期非表示） -->
+        <section id="progress-section" class="card hidden">
+            <h2>分析処理中...</h2>
+            <ul id="step-list" class="step-list">
+                <li id="step-1"><span class="status-icon"></span>PDF本文を読み取る</li>
+                <li id="step-2"><span class="status-icon"></span>論文／文献タイトルを抜き出す</li>
+                <li id="step-3"><span class="status-icon"></span>品質工学の実践内容を要約する</li>
+                <li id="step-4"><span class="status-icon"></span>品質工学に詳しくない技術者向けにやさしく翻訳する</li>
+                <li id="step-5"><span class="status-icon"></span>今回の技術テーマに対する参考ポイントを整理する</li>
+                <li id="step-6"><span class="status-icon"></span>今回の技術テーマへの参考度を「高／中／低」で仮判定する</li>
+            </ul>
+        </section>
+
+        <!-- 出力レポートセクション（初期非表示） -->
+        <section id="report-section" class="report-card hidden">
+            <div class="report-header">
+                <h2>文献要約・分析レポート</h2>
+                <div class="relevance-badge">参考度: <span class="badge-high">高</span></div>
+            </div>
+
+            <div class="report-content">
+                <div class="report-block">
+                    <h3 class="block-title">基本情報</h3>
+                    <table class="info-table">
+                        <tr>
+                            <th>技術テーマ</th>
+                            <td>接着工程における接着強度ばらつきの低減</td>
+                        </tr>
+                        <tr>
+                            <th>キーワード</th>
+                            <td>品質工学、接着、強度、ばらつき、SN比、誤差因子</td>
+                        </tr>
+                        <tr>
+                            <th>対象文献</th>
+                            <td class="highlight-text">接着工程におけるロバスト条件設計の実践事例</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="report-block">
+                    <h3 class="block-title">内容要約</h3>
+                    <p>
+                        この文献は、接着工程で発生する接着強度のばらつきを小さくするために、品質工学の考え方を使って条件を検討した事例である。<br>
+                        塗布量、硬化温度、加圧時間など、技術者が調整できる条件を変えながら、湿度や材料ロット差などの避けにくいばらつきに強い条件を探している。
+                    </p>
+                </div>
+
+                <div class="report-block highlight-block">
+                    <h3 class="block-title">やさしい翻訳</h3>
+                    <p>
+                        この文献でやっていることは、<br>
+                        <strong>「接着がうまくいく条件を探す」のではなく、</strong><br>
+                        <strong>「多少環境や材料が変わっても、安定して接着できる条件を探す」</strong><br>
+                        という取り組みである。
+                    </p>
+                </div>
+
+                <div class="report-block">
+                    <h3 class="block-title">今回の技術テーマに対する参考ポイント</h3>
+                    <ul class="bullet-list">
+                        <li>誤差因子として湿度や材料ロット差を扱っている点が参考になる</li>
+                        <li>接着強度だけでなく、ばらつきの小ささを重視している点が参考になる</li>
+                        <li>工程条件を制御因子として整理している点が、パラメータダイアグラム作成に使えそう</li>
+                    </ul>
+                </div>
+
+                <div class="report-block warning-block">
+                    <h3 class="block-title">確認が必要な点</h3>
+                    <ul class="bullet-list">
+                        <li>対象材料が今回テーマと近いか</li>
+                        <li>接着強度の測定方法が今回の評価方法と合うか</li>
+                        <li>誤差因子として他に温度サイクルや表面状態を入れる必要がないか</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="report-actions">
+                <button class="secondary-btn" onclick="location.reload()">最初からやり直す</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
